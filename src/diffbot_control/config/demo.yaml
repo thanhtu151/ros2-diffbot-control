@@ -1,0 +1,28 @@
+# Parameters for the lightweight-sim demo (sim_lite.launch.py).
+diffbot_sim:
+  ros__parameters:
+    rate: 50.0
+    wheel_radius: 0.05
+    wheel_separation: 0.30
+    wheel_pid: [0.49, 13.85, 0.0]      # from `ros2 run diffbot_control ga_tune`
+    right_wheel_radius_error: 0.0      # try 0.01 to see odometry drift
+    gyro_weight: 0.0                   # try 0.98 to fuse the IMU yaw rate
+    arena: [-1.0, 6.0, -3.0, 4.0]      # xmin, xmax, ymin, ymax [m]
+    obstacles: [4.5, 1.0, 0.3,  1.5, -1.5, 0.25]   # x, y, r triplets [m]
+    start_pose: [0.0, 0.0, 0.0]
+
+path_follower:
+  ros__parameters:
+    rate: 20.0
+    waypoints: [0.0, 0.0,  2.0, 0.0,  3.0, 1.0,  3.0, 3.0,  0.0, 3.0]
+    lookahead: 0.4
+    max_linear_speed: 0.5
+    max_angular_speed: 1.5
+    goal_tolerance: 0.05
+    heading_pid: [2.5, 0.0, 0.1]
+
+safety_filter:
+  ros__parameters:
+    stop_distance: 0.35
+    slow_distance: 0.80
+    half_sector_deg: 30.0

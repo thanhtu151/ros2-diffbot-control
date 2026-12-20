@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies (Gazebo, RViz, SLAM are not needed for the tests)
+        run: |
+          apt-get update
+          rosdep update --rosdistro jazzy
+          rosdep install --from-paths src --ignore-src -y --rosdistro jazzy \
+            --skip-keys "ros_gz_sim ros_gz_bridge slam_toolbox rviz2"
+
+      - name: Build
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths src --event-handlers console_direct-
+
+      - name: Test (unit + URDF + end-to-end launch test)
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon test --base-paths src --event-handlers console_direct-
+          colcon test-result --verbose

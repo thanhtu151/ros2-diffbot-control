@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypelevel="1"?>
+<package format="3">
+  <name>diffbot_control</name>
+  <version>0.1.0</version>
+  <description>Differential-drive robot control: wheel PID (GA-tuned), odometry with gyro fusion, pure-pursuit path follower, LiDAR safety filter and a lightweight simulator.</description>
+  <maintainer email="thanhtu151@users.noreply.github.com">Nguyen Thanh Tu</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-matplotlib</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

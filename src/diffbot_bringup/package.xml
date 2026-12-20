@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypelevel="1"?>
+<package format="3">
+  <name>diffbot_bringup</name>
+  <version>0.1.0</version>
+  <description>Launch files: lightweight sim, Gazebo Harmonic, SLAM; plus an end-to-end launch test.</description>
+  <maintainer email="thanhtu151@users.noreply.github.com">Nguyen Thanh Tu</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>diffbot_control</exec_depend>
+  <exec_depend>diffbot_description</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <!-- Optional at runtime: only gazebo.launch.py / slam.launch.py need these. -->
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend>
+
+  <test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>launch_testing</test_depend>
+  <test_depend>launch_testing_ament_cmake</test_depend>
+  <test_depend>launch_testing_ros</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
